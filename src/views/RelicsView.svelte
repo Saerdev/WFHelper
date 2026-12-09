@@ -61,7 +61,6 @@
   import { isRewardNeeded, type RewardNeedContext } from "../lib/relic/rewardNeed.js";
   import { inventorySafetyContext } from "../stores/inventorySafety.js";
   import { stripQuantityPrefix } from "../../config/shared/quantityPrefix.js";
-  import { itemLabel } from "../lib/itemLabel.js";
   import {
     RELIC_OWNED_ABOVE_STEPS,
     relicOwnedCountForMode,
@@ -560,7 +559,7 @@
   ): (reward: RelicReward) => string {
     return (reward) =>
       t("relics.rewardTooltip", {
-        name: itemLabel(reward),
+        name: reward.name,
         rarity: reward.rarity || t("common.unknown"),
         chance: reward.chance,
       });
